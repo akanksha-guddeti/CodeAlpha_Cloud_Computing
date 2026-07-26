@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Dashboard Heading -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Dashboard</h2>
+            <p class="text-light">
+                Manage Records & Remove Duplicate Data
+            </p>
+        </div>
+
+        <div>
+
+            <a href="{{ url_for('add_record') }}" class="btn-primary-custom">
+                Add Record
+            </a>
+   
+
+            <a href="{{ url_for('upload') }}" class="btn-outline-custom">
+                Upload File
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Total Records -->
+
+    <div class="feature-card mb-4">
+
+        <h4>Total Records :
+            <span class="text-info">
+                {{ records|length }}
+            </span>
+        </h4>
+
+    </div>
+
+    <!-- Records Table -->
+
+    <div class="feature-card">
+
+        <h3 class="mb-4">
+            All Records
+        </h3>
+
+        {% if records %}
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+
+                        <th>Mobile</th>
+
+                        <th>City</th>
+
+                        <th>Status</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+
+                        <td>{{ record.id }}</td>
+
+                        <td>{{ record.name }}</td>
+
+                        <td>{{ record.email }}</td>
+
+                        <td>{{ record.mobile }}</td>
+
+                        <td>{{ record.city }}</td>
+
+                        <td>
+
+{% if record.status == "Unique" %}
+
+<span class="badge bg-success">
+    Unique
+</span>
+
+{% elif record.status == "False Positive" %}
+
+<span class="badge bg-warning text-dark">
+    False Positive
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+    Redundant
+</span>
+
+{% endif %}
+
+</td>
+
+                        <td>
+
+                            <button class="btn btn-warning btn-sm">
+                                Edit
+                            </button>
+
+                            <button class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="text-center">
+
+            <h5>No Records Found</h5>
+
+            <p>Add your first record to get started.</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

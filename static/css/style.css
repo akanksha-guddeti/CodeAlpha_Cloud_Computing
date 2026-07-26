@@ -1,38 +1,1256 @@
-body{
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 
-margin:0;
-padding:0;
 
-font-family:Arial;
+:root {
+    --bg-color: #050816;
+    --card-color: #111827;
+    --primary: #00E5FF;
+    --secondary: #8B5CF6;
+    --success: #00FFA3;
+    --text: #F8FAFC;
+    --text-light: #CBD5E1;
+    --border: rgba(255, 255, 255, 0.08);
+}
 
-background:#f5f5f5;
+/* ===========================
+   Global
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(135deg, #050816, #0d1228);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d1228;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00bcd4;
+}
+
+/* ===========================
+   Navbar
+=========================== */
+
+<nav class="navbar custom-navbar">
+
+<div class="logo">
+DataShield
+</div>
+
+<ul class="nav-links">
+
+<li><a href="/">Home</a></li>
+
+<li><a href="/upload">Upload</a></li>
+
+<li><a href="/dashboard">Dashboard</a></li>
+
+<li><a href="/login">Login</a></li>
+
+<li><a href="/register">Register</a></li>
+
+</ul>
+
+</nav>
+
+.navbar-scroll {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary) !important;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* ===========================
+   Main
+=========================== */
+
+main {
+    padding-top: 90px;
+}
+
+/* ===========================
+   Hero Section
+=========================== */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 58px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero span {
+    color: var(--primary);
+}
+
+.hero p {
+    font-size: 18px;
+    color: var(--text-light);
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.btn-primary-custom {
+    display: inline-block;
+    margin: 12px;
+    padding: 14px 34px;
+    background: var(--primary);
+    color: black;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.4s;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px var(--primary);
+    color: black;
+}
+
+.btn-outline-custom {
+    display: inline-block;
+    margin: 12px;
+    padding: 14px 34px;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+.btn-outline-custom:hover {
+    background: var(--primary);
+    color: black;
+}
+
+/* ===========================
+   Sections
+=========================== */
+
+section {
+    padding: 80px 0;
+}
+
+section h2 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+/* ===========================
+   Feature Cards
+=========================== */
+
+.feature-card {
+    background: rgba(17, 24, 39, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+    transition: 0.4s;
+    text-align: center;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.25);
+}
+
+.feature-card i {
+    font-size: 45px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.feature-card h4 {
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--text-light);
+}
+
+/* ===========================
+   Statistics
+=========================== */
+
+.stats {
+    text-align: center;
+}
+
+.stats h2 {
+    color: var(--primary);
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.stats p {
+    color: var(--text-light);
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    color: #94A3B8;
+    background: rgba(255,255,255,0.02);
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 992px) {
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
 
 }
 
-nav{
+@media (max-width: 768px) {
 
-background:#0d6efd;
+    .hero {
+        min-height: auto;
+        padding: 100px 20px;
+    }
 
-padding:15px;
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .btn-primary-custom,
+    .btn-outline-custom {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+}
+/* ===========================
+   Form Styling
+=========================== */
+
+.form-control {
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    color: white;
+
+    padding: 12px;
+
+}
+
+.form-control:focus {
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    border-color: #00E5FF;
+
+    box-shadow: 0 0 10px rgba(0,229,255,0.4);
+
+}
+
+.form-control::placeholder {
+
+    color: #94a3b8;
+
+}
+
+.form-label {
+
+    color: white;
+
+    font-weight: 500;
+
+}
+/* ===================================
+   Analysis Dashboard
+=================================== */
+
+.analysis-title{
+    text-align:center;
+    font-family:'Orbitron',sans-serif;
+    color:#00E5FF;
+    font-size:48px;
+    margin-bottom:40px;
+    text-shadow:0 0 20px rgba(0,229,255,.8);
+}
+
+.stats-card{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:20px;
+
+    padding:30px 20px;
+
+    transition:.4s;
+
+    text-align:center;
+
+    overflow:hidden;
+
+    position:relative;
+
+    margin-bottom:25px;
+
+}
+
+.stats-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:4px;
+
+}
+
+.stats-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 0 30px rgba(0,229,255,.35);
+
+}
+
+.stats-card i{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+}
+
+.stats-card h5{
+
+    color:white;
+
+    margin-bottom:15px;
+
+    font-weight:600;
+
+}
+
+.stats-card h2{
+
+    font-size:42px;
+
+    font-weight:bold;
+
+}
+
+/* Card Colors */
+
+.blue::before{
+    background:#00E5FF;
+}
+
+.blue i{
+    color:#00E5FF;
+}
+
+.red::before{
+    background:#FF4D6D;
+}
+
+.red i{
+    color:#FF4D6D;
+}
+
+.green::before{
+    background:#00FFA3;
+}
+
+.green i{
+    color:#00FFA3;
+}
+
+.orange::before{
+    background:#FFC107;
+}
+
+.orange i{
+    color:#FFC107;
+}
+
+/* Preview Table */
+
+.table{
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    background:#111827;
+
+    color:white;
+
+}
+
+.table thead{
+
+    background:#00E5FF;
+
+    color:black;
+
+}
+
+.table tbody tr:hover{
+
+    background:#1E293B;
+
+}
+
+/* Download Button */
+
+.btn-download{
+
+    background:#00E5FF;
+
+    color:black;
+
+    padding:15px 35px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.4s;
+
+}
+
+.btn-download:hover{
+
+    color:black;
+
+    box-shadow:0 0 25px #00E5FF;
+
+    transform:scale(1.05);
+
+}
+
+/* Progress */
+
+.progress{
+
+    height:25px;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    font-weight:bold;
+
+}
+.card{
+    border:none;
+    border-radius:18px;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.bg-primary{
+    background:linear-gradient(135deg,#0d6efd,#3b82f6)!important;
+}
+
+.bg-danger{
+    background:linear-gradient(135deg,#dc3545,#ff5f6d)!important;
+}
+
+.bg-success{
+    background:linear-gradient(135deg,#198754,#00c853)!important;
+}
+
+.bg-warning{
+    background:linear-gradient(135deg,#ffc107,#ff9800)!important;
+}
+
+.card h5{
+    font-size:20px;
+    font-weight:600;
+}
+
+.card h2{
+    font-size:42px;
+    font-weight:bold;
+}
+/* ===========================
+   Analysis Result Cards
+=========================== */
+
+.stats-card{
+
+    border-radius:20px;
+
+    padding:30px 20px;
+
+    text-align:center;
+
+    color:white;
+
+    transition:.4s;
+
+    margin-bottom:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+}
+
+.stats-card:hover{
+
+    transform:translateY(-10px) scale(1.03);
+
+}
+
+.stats-card i{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+}
+
+.stats-card h5{
+
+    font-size:18px;
+
+    margin-bottom:10px;
+
+    font-weight:600;
+
+}
+
+.stats-card h2{
+
+    font-size:38px;
+
+    font-weight:bold;
+
+}
+
+/* Colors */
+
+.blue{
+
+    background:linear-gradient(135deg,#007BFF,#00C6FF);
+
+}
+
+.red{
+
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+
+}
+
+.green{
+
+    background:linear-gradient(135deg,#00b09b,#96c93d);
+
+}
+
+.orange{
+
+    background:linear-gradient(135deg,#f7971e,#ffd200);
+
+    color:#111;
+
+}
+
+/* ===========================
+   Preview Table
+=========================== */
+
+.table-responsive{
+
+    background:#111827;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(0,229,255,.15);
+
+}
+
+.table{
+
+    color:white;
+
+    margin-bottom:0;
+
+}
+
+.table thead{
+
+    background:#00E5FF;
+
+    color:black;
+
+    font-weight:bold;
+
+}
+
+.table-striped tbody tr:nth-child(odd){
+
+    background:#1a2238;
+
+}
+
+.table-striped tbody tr:nth-child(even){
+
+    background:#101827;
+
+}
+
+.table td,
+.table th{
+
+    padding:14px;
+
+    text-align:center;
+
+    border-color:#263143;
+
+}
+
+/* ===========================
+   Download Button
+=========================== */
+
+.btn-success{
+
+    padding:14px 35px;
+
+    border-radius:40px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.4s;
+
+}
+
+.btn-success:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 20px #00ff99;
+
+}
+/*==================================
+UPLOAD BOX
+==================================*/
+
+.upload-box{
+
+background:#0d1228;
+
+border:2px dashed #00E5FF;
+
+border-radius:20px;
+
+padding:45px;
+
+text-align:center;
+
+transition:.4s;
+
+box-shadow:0 0 25px rgba(0,229,255,.25);
+
+}
+
+.upload-box:hover{
+
+transform:scale(1.02);
+
+box-shadow:0 0 40px #00E5FF;
+
+}
+
+
+/*==================================
+NEON CARDS
+==================================*/
+
+.stats-card{
+
+padding:30px;
+
+border-radius:22px;
+
+color:white;
+
+text-align:center;
+
+overflow:hidden;
+
+position:relative;
+
+transition:.4s;
+
+margin-bottom:25px;
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+}
+
+.stats-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+
+/* BLUE */
+
+.blue{
+
+background:linear-gradient(135deg,#0072ff,#00d4ff);
+
+box-shadow:0 0 25px #00d4ff;
+
+}
+
+/* RED */
+
+.red{
+
+background:linear-gradient(135deg,#ff1744,#ff6d6d);
+
+box-shadow:0 0 25px #ff1744;
+
+}
+
+/* GREEN */
+
+.green{
+
+background:linear-gradient(135deg,#00C853,#69F0AE);
+
+box-shadow:0 0 25px #00ff95;
+
+}
+
+/* YELLOW */
+
+.orange{
+
+background:linear-gradient(135deg,#FFD600,#FF9100);
+
+color:black;
+
+box-shadow:0 0 25px #FFD600;
+
+}
+
+
+.stats-card i{
+
+font-size:45px;
+
+margin-bottom:15px;
+
+}
+
+.stats-card h5{
+
+font-size:18px;
+
+margin-bottom:10px;
+
+font-weight:600;
+
+}
+
+.stats-card h2{
+
+font-size:40px;
+
+font-weight:bold;
+
+}
+
+
+/*==================================
+TABLE
+==================================*/
+
+.table-responsive{
+
+padding:25px;
+
+background:#0f172a;
+
+border-radius:20px;
+
+box-shadow:0 0 20px rgba(0,229,255,.2);
+
+}
+
+.table{
 
 color:white;
 
 }
 
-.container{
+.table thead{
 
-width:80%;
+background:#00E5FF;
 
-margin:auto;
+color:black;
 
-margin-top:50px;
+}
 
-background:white;
+.table td{
+
+border-color:#1f2937;
+
+}
+
+.table th{
+
+border-color:#1f2937;
+
+}
+
+
+/*==================================
+BUTTON
+==================================*/
+
+.download-btn{
+
+padding:15px 40px;
+
+font-size:18px;
+
+border-radius:50px;
+
+background:#00E5FF;
+
+color:black;
+
+font-weight:bold;
+
+text-decoration:none;
+
+transition:.4s;
+
+display:inline-block;
+
+}
+
+.download-btn:hover{
+
+box-shadow:0 0 30px #00E5FF;
+
+transform:scale(1.05);
+
+color:black;
+
+}
+
+
+/*==================================
+HEADINGS
+==================================*/
+
+.analysis-title{
+
+font-family:'Orbitron';
+
+font-size:40px;
+
+color:#00E5FF;
+
+text-shadow:0 0 15px #00E5FF;
+
+margin-bottom:35px;
+
+}
+/* ===========================
+SIDEBAR
+=========================== */
+
+.layout{
+
+display:flex;
+
+min-height:100vh;
+
+}
+
+.sidebar{
+
+width:260px;
+
+background:#08111f;
+
+padding:40px 20px;
+
+border-right:2px solid #00E5FF;
+
+position:fixed;
+
+height:100vh;
+
+}
+
+.logo{
+
+font-family:Orbitron;
+
+color:#00E5FF;
+
+font-size:26px;
+
+margin-bottom:50px;
+
+text-align:center;
+
+}
+
+.sidebar a{
+
+display:block;
+
+padding:16px 20px;
+
+margin-bottom:15px;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:15px;
+
+transition:.4s;
+
+font-size:17px;
+
+}
+
+.sidebar a:hover{
+
+background:#00E5FF;
+
+color:black;
+
+box-shadow:0 0 20px #00E5FF;
+
+}
+
+.main-content{
+
+margin-left:260px;
+
+padding:40px;
+
+width:100%;
+
+}
+
+/* Upload Card */
+
+.upload-box{
+
+background:#111827;
+
+padding:40px;
+
+border-radius:25px;
+
+border:1px solid rgba(255,255,255,.1);
+
+box-shadow:0 0 20px rgba(0,229,255,.2);
+
+}
+
+/* Dashboard Cards */
+
+.stats-card{
 
 padding:30px;
 
-border-radius:10px;
+border-radius:20px;
 
-box-shadow:0px 0px 10px lightgray;
+color:white;
+
+text-align:center;
+
+margin-bottom:20px;
+
+transition:.4s;
+
+}
+
+.stats-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.blue{
+
+background:linear-gradient(135deg,#0072ff,#00c6ff);
+
+}
+
+.red{
+
+background:linear-gradient(135deg,#ff1744,#ff6d6d);
+
+}
+
+.green{
+
+background:linear-gradient(135deg,#00c853,#69f0ae);
+
+}
+
+.orange{
+
+background:linear-gradient(135deg,#ffd600,#ff9800);
+
+color:black;
+
+}
+
+/* Table */
+
+.table-responsive{
+
+background:#111827;
+
+padding:20px;
+
+border-radius:20px;
+
+box-shadow:0 0 15px rgba(0,229,255,.2);
+
+}
+
+.table{
+
+color:white;
+
+}
+
+/* Download Button */
+
+.download-btn{
+
+background:#00E5FF;
+
+padding:15px 35px;
+
+border-radius:40px;
+
+color:black;
+
+font-weight:bold;
+
+text-decoration:none;
+
+transition:.3s;
+
+}
+
+.download-btn:hover{
+
+box-shadow:0 0 25px #00E5FF;
+
+color:black;
+
+}
+/* ===========================
+   Form Card
+=========================== */
+
+.form-card{
+
+    background: rgba(17,24,39,0.95);
+
+    padding:45px;
+
+    border-radius:22px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:0 0 20px rgba(0,229,255,.18);
+
+}
+
+.form-card:hover{
+
+    box-shadow:0 0 35px rgba(0,229,255,.35);
+
+    transition:.4s;
+
+}
+
+.neon-title{
+
+    font-family:'Orbitron',sans-serif;
+
+    color:#00E5FF;
+
+    text-shadow:0 0 10px rgba(0,229,255,.6);
+
+}
+
+.form-label{
+
+    color:#fff;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+    display:block;
+
+}
+
+.form-control{
+
+    height:52px;
+
+    border-radius:12px;
+
+    background:#1C2333;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    color:#fff;
+
+    padding-left:16px;
+
+}
+
+.form-control::placeholder{
+
+    color:#94A3B8;
+
+}
+
+.form-control:focus{
+
+    background:#1C2333;
+
+    border-color:#00E5FF;
+
+    color:#fff;
+
+    box-shadow:0 0 12px rgba(0,229,255,.45);
+
+}
+
+.mb-4{
+
+    margin-bottom:22px !important;
 
 }
